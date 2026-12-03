@@ -14,6 +14,7 @@ Ce dépôt contient des Dockerfiles PHP (Alpine) enrichis d'extensions et d'outi
 - Contenu des images 8.x : bash, gmp, mysqli/pdo/pdo_mysql, zip, exif, intl, gd, bcmath, git, Composer 2.
 - Imagick est désactivé (commenté) en 8.x à cause de https://github.com/Imagick/imagick/issues/640.
 - L'image 7.4 est un cas particulier : elle inclut imagick et deux binaires Composer (`composer` en v1, `composer2` en v2). Ne pas l'aligner sur les 8.x sans demande explicite.
+- PHP 7.4 n'est plus supporté officiellement et ses builds échouent : elle n'est volontairement pas proposée dans le workflow, on conserve les images déjà publiées sur Docker Hub.
 
 ## Publication (`.github/workflows/dockerhub.yml`)
 
@@ -25,7 +26,7 @@ Ce dépôt contient des Dockerfiles PHP (Alpine) enrichis d'extensions et d'outi
 
 1. Vérifier que les images de base `php:<version>-cli-alpine` et `php:<version>-fpm-alpine` existent sur Docker Hub.
 2. Copier le dossier de la dernière version (`<version>/alpine/{cli,fpm}/Dockerfile`) et ne changer que la ligne `FROM`.
-3. Ajouter la version dans les `options` du workflow (en tête des 8.x ; `7.4` reste en fin de liste) et retirer celles qui ne sont plus maintenues.
+3. Ajouter la version dans les `options` du workflow (en tête de liste) et retirer celles qui ne sont plus maintenues.
 4. Mettre à jour `tag_latest_on` si la nouvelle version devient `latest`.
 5. Mettre à jour la liste « Supported tags » du `README.md` (tags cli puis fpm, `latest` sur la version cli de `tag_latest_on`).
 
