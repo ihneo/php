@@ -12,6 +12,7 @@ Ce dépôt contient des Dockerfiles PHP (Alpine) enrichis d'extensions et d'outi
 - Chaque version a deux variantes : `cli` (basée sur `php:<version>-cli-alpine`) et `fpm` (basée sur `php:<version>-fpm-alpine`).
 - Pour une même version, les Dockerfiles `cli` et `fpm` sont identiques à l'exception de la ligne `FROM`.
 - Contenu des images 8.x : bash, gmp, mysqli/pdo/pdo_mysql, zip, exif, intl, gd, bcmath, git, Composer 2.
+- À partir de 8.6, les images officielles `php:<version>-{cli,fpm}-alpine` sont en ZTS (8.5 et avant : NTS). Il n'existe pas de variante fpm NTS : on garde les images par défaut (ZTS) pour cli et fpm, ces images n'étant pas destinées à la prod.
 - Imagick est désactivé (commenté) en 8.x à cause de https://github.com/Imagick/imagick/issues/640.
 - L'image 7.4 est un cas particulier : elle inclut imagick et deux binaires Composer (`composer` en v1, `composer2` en v2). Ne pas l'aligner sur les 8.x sans demande explicite.
 - PHP 7.4 n'est plus supporté officiellement et ses builds échouent : elle n'est volontairement pas proposée dans le workflow, on conserve les images déjà publiées sur Docker Hub.
