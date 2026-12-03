@@ -1,4 +1,4 @@
-FROM php:7.2-fpm-alpine
+FROM php:8.6-cli-alpine
 
 # bash
 RUN apk add --update --no-cache bash
@@ -13,17 +13,17 @@ RUN apk add --update --no-cache postgresql-dev \
 
 # zip
 RUN apk add --update --no-cache libzip-dev \
-    && docker-php-ext-configure zip --with-libzip=/usr/include \
+    && docker-php-ext-configure zip \
     && docker-php-ext-install zip
 
 # exif
 RUN apk add --update --no-cache exiftool \
     && docker-php-ext-install exif
 
-# imagick
-RUN apk add --update --no-cache build-base imagemagick-dev php7-pecl-imagick autoconf \
-    && echo "" | pecl install imagick \
-    && echo "extension=imagick.so" > /usr/local/etc/php/conf.d/docker-php-ext-imagick.ini
+# imagick https://github.com/Imagick/imagick/issues/640
+# RUN apk add --update --no-cache build-base autoconf imagemagick imagemagick-dev \
+#    && pecl install imagick \
+#    && docker-php-ext-enable imagick
 
 # intl
 RUN apk add --update --no-cache icu-dev \
@@ -36,7 +36,7 @@ RUN apk add --update --no-cache libpng-dev \
     && docker-php-ext-install gd
 
 # bcmath
-RUN apk add --update --no-cache php7-bcmath \
+RUN apk add --update --no-cache php-bcmath \
     && docker-php-ext-configure bcmath \
     && docker-php-ext-install bcmath
 
@@ -44,5 +44,4 @@ RUN apk add --update --no-cache php7-bcmath \
 RUN apk add --update --no-cache git
 
 # composer
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --1 --filename=composer
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --2 --filename=composer2
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --2 --filename=composer
